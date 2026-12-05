@@ -116,9 +116,9 @@
       "descartados": []
     },
     "ocde_presion_fiscal": {
-      "anio_dato": 2024,
+      "anio_dato": 2025,
       "anio_asignado": 2026,
-      "paises": 141,
+      "paises": 142,
       "desde": 2016,
       "descartados": [
         "VEN"
