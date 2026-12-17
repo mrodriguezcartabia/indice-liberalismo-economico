@@ -63,16 +63,21 @@ h1{font-size:2.1rem;line-height:1.05;margin:.1rem 0 .3rem;}
 h1 em{font-style:normal;color:var(--acento);}
 .bajada{color:var(--tinta);font-size:.98rem;line-height:1.65;opacity:.9;}
 .bajada .mas{color:var(--acento);font-weight:600;}
-.cab{display:grid;grid-template-columns:2.5rem 10.5rem 1fr 4rem 3.6rem 3.6rem;gap:.5rem;
+.cab{display:grid;grid-template-columns:2.5rem 10.5rem minmax(0,1fr) 4rem 4.4rem 4.4rem;gap:.5rem;
 white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:.62rem;
 color:var(--tenue);
 padding-bottom:.35rem;border-bottom:1px solid var(--violeta2);}
-.fila{display:grid;grid-template-columns:2.5rem 10.5rem 1fr 4rem 3.6rem 3.6rem;gap:.5rem;
+.fila{display:grid;grid-template-columns:2.5rem 10.5rem minmax(0,1fr) 4rem 4.4rem 4.4rem;gap:.5rem;
 align-items:center;padding:.26rem 0;border-bottom:1px solid var(--linea);}
 .pos,.val,.vs{font-family:'IBM Plex Mono',monospace;font-size:.86rem;}
 .pos{color:var(--tenue);font-weight:600;}
 .val{text-align:right;font-weight:600;color:var(--acento);}
-.vs{text-align:right;color:var(--tenue);font-size:.76rem;}
+.vs{text-align:right;color:var(--tenue);font-size:.76rem;white-space:nowrap;}
+.cab>div{overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:640px){
+.tablawrap{overflow-x:auto;padding:0 .4rem;margin:0 -.4rem;}
+.tablawrap .tabla{min-width:32rem;}
+}
 .pais{font-size:.92rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .barra{display:flex;height:14px;background:var(--pista);border-radius:2px;}
 .seg{height:100%;transition:width .28s cubic-bezier(.4,0,.2,1);min-width:0;position:relative;}
@@ -1144,7 +1149,9 @@ def main():
                        for c in sorted(afuera, key=lambda c: vivo.loc[c, "ranking"])]
         # Una sola llamada: Streamlit encierra cada markdown en su propio
         # contenedor, y dos llamadas romperían la continuidad del bloque.
-        st.markdown("".join(bloque), unsafe_allow_html=True)
+        st.markdown('<div class="tablawrap"><div class="tabla">'
+                    + "".join(bloque) + '</div></div>',
+                    unsafe_allow_html=True)
 
         sin = [c for c in seguidos if c in vivo.index
                and not vivo.loc[c, "publicable"]]
